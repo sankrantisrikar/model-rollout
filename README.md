@@ -58,11 +58,30 @@ The core is about 60 lines: [`rollout/evidence.py`](rollout/evidence.py).
 **Good versions: how often are they stopped by mistake?**
 
 <!-- table:good -->
+| Good version | Policy | False rollback (95%) | Minutes to promote |
+| --- | --- | ---: | ---: |
+| Healthy | Fixed schedule | 0.0% (0.0 to 0.2) | 90 (90 to 90) |
+| Healthy | Repeated z-test | 14.1% (12.7 to 15.7) | 71 (68 to 89) |
+| Healthy | **Guarded** | 3.0% (2.3 to 3.8) | 104 (72 to 168) |
+| Input drift | Fixed schedule | 0.0% (0.0 to 0.2) | 90 (90 to 90) |
+| Input drift | Repeated z-test | 66.8% (64.7 to 68.8) | 72 (68 to 97) |
+| Input drift | **Guarded** | 2.9% (2.3 to 3.8) | 111 (73 to 194) |
 <!-- end -->
 
 **Bad versions: how often are they missed, and how long does it take?** Minutes are the median, with the 10th to 90th percentile. "Users on it" is an average ± its 95% interval.
 
 <!-- table:bad -->
+| Bad version | Policy | Missed (95%) | Minutes to detect | Users on it |
+| --- | --- | ---: | ---: | ---: |
+| Small regression | Fixed schedule | 100.0% (99.8 to 100.0) | never | 33,749 ± 5 |
+| Small regression | Repeated z-test | 3.1% (2.4 to 4.0) | 61 (38 to 84) | 1,999 ± 252 |
+| Small regression | **Guarded** | 0.1% (0.0 to 0.4) | 91 (59 to 144) | 2,734 ± 88 |
+| Large regression | Fixed schedule | 100.0% (99.8 to 100.0) | never | 33,749 ± 5 |
+| Large regression | Repeated z-test | 0.0% (0.0 to 0.2) | 38 (35 to 40) | 226 ± 2 |
+| Large regression | **Guarded** | 0.0% (0.0 to 0.2) | 33 (25 to 48) | 258 ± 7 |
+| Latency spike | Fixed schedule | 100.0% (99.8 to 100.0) | never | 33,554 ± 5 |
+| Latency spike | Repeated z-test | 0.0% (0.0 to 0.2) | 1 (1 to 2) | 43 ± 1 |
+| Latency spike | **Guarded** | 0.0% (0.0 to 0.2) | 4 (3 to 6) | 130 ± 2 |
 <!-- end -->
 
 What this says:
@@ -74,6 +93,13 @@ What this says:
 **Why reading often matters.** Two identical versions, 20,000 votes, 4,000 runs per row, intended false-alarm rate 2.5%:
 
 <!-- table:peeking -->
+| Times read | z-test, false alarms | Ours, false alarms |
+| ---: | ---: | ---: |
+| 1 | 2.9% (2.4 to 3.4) | 0.1% (0.0 to 0.2) |
+| 5 | 7.1% (6.4 to 8.0) | 0.2% (0.1 to 0.5) |
+| 20 | 12.9% (11.9 to 13.9) | 0.5% (0.4 to 0.8) |
+| 100 | 18.1% (16.9 to 19.3) | 0.9% (0.7 to 1.3) |
+| 500 | 22.4% (21.2 to 23.7) | 1.3% (1.0 to 1.7) |
 <!-- end -->
 
 Methods, all tables and raw files: [docs/benchmarks.md](docs/benchmarks.md).
