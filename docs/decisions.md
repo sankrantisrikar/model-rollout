@@ -73,3 +73,10 @@ Population stability index of recent inputs against the training inputs. Above 0
 **Two ways to run.** The live path handles one request at a time through the router, store and controller. Benchmarks need tens of thousands of rollouts, so a vectorised simulator uses the same evidence and policy code. A test requires both to make identical decisions.
 
 **Out of scope:** several machines, a real network, monitoring after promotion, and several challengers at once.
+
+## Changes made while building
+
+- **A rollback before the harm is not a detection.** The first benchmark run counted lucky false alarms before minute 70 as very fast detections in the latency scenario. They are now counted separately. The policies did not change.
+- **A missing test.** The first planted-bug run missed one bug: a retry that overtakes a slow first try could give the two callers different answers. The code was right. A test now covers it.
+- **Fault shown in the demo.** The crash after the commit leaves the router on the old route until the restart. We kept this and show it, because a second path that switches the router would need its own crash handling.
+- **Not built:** a comparison with one vote per request instead of per user. The reason for one vote per user is in section 5, but we did not measure its size.

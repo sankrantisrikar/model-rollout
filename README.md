@@ -53,7 +53,7 @@ The core is about 60 lines: [`rollout/evidence.py`](rollout/evidence.py).
 
 ## Results
 
-2,000 simulated rollouts per row. All three policies see the same traffic. The z-test has the same stages, votes and error levels as ours; only the mathematics differs.
+2,000 simulated rollouts per row. All three policies see the same traffic. The z-test has the same stages, votes and error levels as ours; only the mathematics differs. It waits for 100 votes of the new version before its first reading, as is common, and has no shadow check.
 
 **Good versions: how often are they stopped by mistake?**
 

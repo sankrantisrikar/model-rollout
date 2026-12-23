@@ -33,7 +33,7 @@ def share(r: dict) -> str:
 
 def number(m: dict) -> str:
     half = (m["high"] - m["low"]) / 2
-    return f"{m['mean']:,.0f} ± {half:,.0f}"
+    return f"{round(m['mean']):,} ± {half:,.0f}"  # round() so that no "-0" appears
 
 
 def detection(m: dict) -> str:

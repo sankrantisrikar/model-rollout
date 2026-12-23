@@ -90,15 +90,15 @@ The interval of the median itself:
 | Large regression | Repeated z-test | slow 9, unsolved 1991 | 0 | 0 | 37 ± 0 |
 | Large regression | **Guarded** | slow 20, unsolved 1980 | 11 | 0 | 42 ± 1 |
 | Latency spike | Fixed schedule | schedule 2000 | 0 | 0 | -33 ± 1 |
-| Latency spike | Repeated z-test | slow 1951, unsolved 49 | 57 | 0 | -0 ± 0 |
-| Latency spike | **Guarded** | slow 1982, unsolved 18 | 38 | 0 | -0 ± 0 |
+| Latency spike | Repeated z-test | slow 1951, unsolved 49 | 57 | 0 | 0 ± 0 |
+| Latency spike | **Guarded** | slow 1982, unsolved 18 | 38 | 0 | 0 ± 0 |
 | Input drift | Fixed schedule | schedule 2000 |  | 0 | -31 ± 1 |
 | Input drift | Repeated z-test | within tolerance 664, slow 74, unsolved 1262 |  | 0 | -11 ± 1 |
 | Input drift | **Guarded** | within tolerance 1941, slow 20, unsolved 39 |  | 0 | -28 ± 1 |
 <!-- end -->
 
 - Some rollbacks are right for the wrong reason. In the regression scenarios, "slow" was a false alarm that happened to stop a bad version.
-- In the latency scenario, a rollback before minute 70 is a false alarm too. It is not counted as a detection.
+- "Rolled back before the harm" counts false alarms that came during shadow mode or, in the latency scenario, before minute 70. They are not counted as detections.
 - "Extra unsolved questions" is the average number compared with staying on the old version, up to minute 510.
 
 ## Same traffic, different mistakes
@@ -157,11 +157,11 @@ Votes needed in total at a 50% share. The z-test column is the textbook sample s
 | +16 points | 243 | 520 | 340 |
 <!-- end -->
 
-Ours needs about twice the votes for the same 80% power, but half of the runs finish much earlier.
+For the same 80% power, ours needs about twice the votes. Half of its runs finish with 10 to 40% more votes than the single reading needs.
 
 ## What to be careful with
 
 - The z-test waits for 100 votes of the new version before its first reading, a common rule. Ours has no minimum. That is why ours is faster on the large regression.
 - The two tests differ in two ways at once: repeated reading, and pooling votes from different times. The healthy scenario shows mostly the first. The drift scenario adds the second.
-- The fixed schedule never misses a good version and never stops a bad one, by construction.
+- The fixed schedule promotes every version, good or bad, by construction.
 - One world, one set of rates. Other base rates, delays or traffic would change every number.

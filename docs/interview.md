@@ -44,5 +44,5 @@ A new model gets 5% of users, then 25%, then 50%. Every minute the controller as
 
 ## Resume bullets
 
-- Built a guarded model-release controller (shadow, sticky canary, automatic rollback) with an anytime-valid sequential test; in 2,000 simulated rollouts per scenario it cut false rollbacks from 14.2% to 3.0% against a repeated z-test, and from 66.8% to 3.0% under input drift, while missing 0.1% of small regressions.
+- Built a guarded model-release controller (shadow, sticky canary, automatic rollback) with an anytime-valid sequential test; in 2,000 simulated rollouts per scenario it cut false rollbacks from 14.1% to 3.0% against a repeated z-test, and from 66.8% to 2.9% under input drift, while missing 0.1% of small regressions.
 - Made rollbacks crash-safe with transactional decisions and evidence rebuilt from stored votes; verified with SIGKILL and concurrent-traffic tests, and with 18 of 18 planted bugs caught.
