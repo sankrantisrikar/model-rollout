@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-mode" content="live">
+<title>Model Rollout</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<div class="replay-notice" id="replay-notice" hidden></div>
+<header>
+  <div>
+    <h1>Model Rollout</h1>
+    <p>A new model gets a little traffic, then more. How fast can a guard stop a bad one without stopping a good one?</p>
+  </div>
+  <button id="guide-start" class="primary" type="button">Guided demo</button>
+</header>
+
+<main>
+  <form id="controls" aria-label="Rollout">
+    <label>New version <select id="scenario"></select></label>
+    <label>Policy <select id="policy"></select></label>
+    <label class="check"><input id="crash" type="checkbox"> Crash the controller during the last change</label>
+    <button id="redraw" type="button">New traffic</button>
+  </form>
+  <p id="lesson"></p>
+  <p id="problem" role="alert" hidden></p>
+
+  <div id="results">
+    <section id="rollout" class="panel" aria-label="Rollout timeline">
+      <div class="headline">
+        <p id="status" aria-live="polite"></p>
+        <p id="reason"></p>
+      </div>
+      <h2>Share of users on the new version</h2>
+      <div class="plot" id="share-plot"></div>
+      <h2 id="evidence-title"></h2>
+      <div class="legend" id="legend"></div>
+      <div class="plot" id="evidence-plot"></div>
+      <div class="playback">
+        <button id="play" type="button">Play</button>
+        <label for="minute">Minute <output id="minute-text" for="minute"></output></label>
+        <input id="minute" type="range" min="0" max="1" value="0">
+      </div>
+    </section>
+
+    <section id="lanes-panel" class="panel">
+      <h2>The same traffic under each policy</h2>
+      <p class="note">Whole rollouts from minute 0. Darker means more users on the new version.</p>
+      <div id="lanes"></div>
+    </section>
+
+    <section id="votes-panel" class="panel">
+      <h2>Votes read so far</h2>
+      <table id="votes"></table>
+      <p class="note" id="votes-note"></p>
+      <h2>Events</h2>
+      <ol id="events"></ol>
+    </section>
+
+    <section id="benchmark-panel" class="panel">
+      <h2 id="benchmark-title"></h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Benchmark table, scrolls sideways"><table id="benchmark"></table></div>
+      <p class="note swipe">Swipe the table sideways for more columns.</p>
+      <p class="note" id="benchmark-note"></p>
+    </section>
+  </div>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <p id="guide-count"></p>
+  <h2 id="guide-title" tabindex="-1"></h2>
+  <p id="guide-text"></p>
+  <div class="buttons">
+    <button id="guide-next" class="primary" type="button"></button>
+    <button id="guide-close" type="button">Close</button>
+  </div>
+</aside>
+<footer>People, questions, reports and response times are synthetic. The models are real but small, and the router, store and controller really run, on a simulated clock.</footer>
+<script src="app.js"></script>
+</body>
+</html>

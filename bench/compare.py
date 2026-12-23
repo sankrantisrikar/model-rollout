@@ -91,7 +91,7 @@ def main() -> None:
             "repeated_against_guarded": paired_test(runs, "promoted" if scenario.harmful else "rolled back"),
             "drift_attention": rate(len(seen), DRIFT_SEEDS), "drift_attention_minutes": median(seen),
         }
-        print(name, {policy: results[name]["policies"][policy]["rolled_back"]["rate"] for policy in POLICIES}, flush=True)
+        print(name, {policy: r["rolled_back"]["rate"] for policy, r in results[name]["policies"].items()}, flush=True)
     settings = {"seeds": SEEDS, "first_seed": FIRST_SEED, "drift_seeds": DRIFT_SEEDS, "people": PEOPLE,
                 "requests_per_minute": PER_MINUTE, "canary_minutes": CANARY_MINUTES, "harm_or_drift_onset": ONSET}
     save("compare", started, load, settings, {"scenarios": results})
