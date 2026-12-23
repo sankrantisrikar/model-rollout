@@ -79,6 +79,26 @@ def test_a_repeated_request_gets_the_stored_answer_even_after_a_rollback(make):
     assert router.store.read("SELECT count(*) FROM requests") == [(2,)]
 
 
+def test_a_retry_that_overtakes_a_slow_answer_wins_for_both(make):
+    """The first try is stuck on the new version. After a rollback, the retry is answered by the old one."""
+    started, release, answers = threading.Event(), threading.Event(), []
+
+    def stuck(request):
+        started.set()
+        release.wait(30)
+        return 1, 10.0
+
+    router = make(stage=4, new=stuck)
+    first = threading.Thread(target=lambda: answers.append(router.handle(ask(1))))
+    first.start()
+    assert started.wait(30)
+    move(router, ROLLED_BACK)
+    retry = router.handle(ask(1))
+    release.set()
+    first.join()
+    assert retry.version == "v1" and answers == [retry]
+
+
 def test_a_broken_new_version_never_breaks_an_answer(make):
     router = make(stage=4, new=broken)
     served = router.handle(ask(1))

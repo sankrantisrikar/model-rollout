@@ -63,7 +63,9 @@ def summarise(runs: list[dict], harmful: bool) -> dict:
     result["users_on_new"] = mean([run["exposed"] for run in runs])
     result["extra_unsolved"] = mean([run["extra_unsolved"] for run in runs])
     if harmful:
-        result["minutes_to_detect"] = median([run["minutes"] for run in stopped])
+        # A rollback before the harm began is a lucky false alarm, not a detection.
+        result["stopped_before_harm"] = rate(sum(run["minutes"] <= 0 for run in stopped), n)
+        result["minutes_to_detect"] = median([run["minutes"] for run in stopped if run["minutes"] > 0])
     result["minutes_to_promote"] = median([run["minutes"] for run in runs if run["ended"] == "promoted"])
     return result
 
