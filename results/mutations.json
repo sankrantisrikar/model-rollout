@@ -1,0 +1,23 @@
+{
+ "clean_copy_passes": true,
+ "caught": {
+  "bets look at the vote they are about": true,
+  "votes not weighted by the share": true,
+  "each bet size gets all the money": true,
+  "evidence for the wrong side": true,
+  "promotion ignores the tolerance": true,
+  "one passing guard is enough to promote": true,
+  "old stages count towards the next one": true,
+  "late reports count": true,
+  "every request votes": true,
+  "a minute can be finished twice": true,
+  "a broken new version breaks the answer": true,
+  "a rescued failure is not counted": true,
+  "retries are answered again": true,
+  "the router ignores the stored route after a restart": true,
+  "the router switches before the commit": true,
+  "evidence is not rebuilt": true,
+  "the share is read twice": true,
+  "a full shadow queue blocks users": true
+ }
+}
